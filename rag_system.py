@@ -173,8 +173,13 @@ def get_retriever():
     embeddings = get_embeddings()
     db = Chroma(persist_directory=DB_DIR, embedding_function=embeddings)
     # Retrieve top 4 most relevant chunks
-    return db.as_retriever(search_kwargs={"k": 4})
-
+    # Retrieve more relevant chunks using MMR
+return db.as_retriever(
+    search_type="mmr",
+    search_kwargs={
+        "k": 8,
+    }
+)
 
 def query_rag(query_text: str):
     """Queries the RAG system with a single question and outputs the formatted result."""
